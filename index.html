@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+
+<head>
+    <meta charset="UTF-8">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+    <title>Apna Library</title>
+</head>
+
+<body ng-controller="mainController">
+    <div class="sidebar">
+        <h2>📚 Library</h2>
+        <a href="" ng-click="page='dashboard'">🏠 Dashboard</a>
+        <a href="" ng-click="page='books'">📚 Books</a>
+        <a href="" ng-click="page='students'">👨‍🎓 Students</a>
+        <a href="" ng-click="page='issue'">📖 Issue Book</a>
+        <a href="" ng-click="page='return'">✅ Return Book</a>
+        <a href="" ng-click="page='reports'">📊 Reports</a>
+    </div>
+    <div class="main-content">
+        <div ng-show="page=='dashboard'">
+            <h1>Dashboard</h1>
+            <p>Welcome to Library Management System</p>
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>Total Books</h3>
+                    <p>120</p>
+                </div>
+
+
+                <div class="card">
+                    <h3>✅ Available Books</h3>
+                    <p>85</p>
+                </div>
+
+                <div class="card">
+                    <h3>👨‍🎓 Students</h3>
+                    <p>45</p>
+                </div>
+
+                <div class="card">
+                    <h3>🔄 Issued Books</h3>
+                    <p>35</p>
+                </div>
+                <div class="table-container">
+
+                    <h2>Recent Issued Books</h2>
+
+                    <table>
+                        <tr>
+                            <th>Book ID</th>
+                            <th>Book Name</th>
+                            <th>Student</th>
+                            <th>Issue Date</th>
+                            <th>Return Date</th>
+                            <th>Status</th>
+                        </tr>
+
+                        <tr>
+                            <td>101</td>
+                            <td>Java Programming</td>
+                            <td>Ankit</td>
+                            <td>18-07-2026</td>
+                            <td>25-07-2026</td>
+                            <td><span class="issued">Issued</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>102</td>
+                            <td>Data Structures</td>
+                            <td>Rahul</td>
+                            <td>16-07-2026</td>
+                            <td>23-07-2026</td>
+                            <td><span class="returned">Returned</span></td>
+                        </tr>
+
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+        <div ng-show="page=='books'">
+            <h1>Add New Book</h1>
+            <div class="book-form">
+
+                <div class="input-group">
+                    <label>Book ID</label>
+                    <input type="text" placeholder="Enter Book ID" ng-model="book.id">
+                </div>
+
+                <div class="input-group">
+                    <label>Book Name</label>
+                    <input type="text" placeholder="Enter Book Name" ng-model="book.name">
+                </div>
+
+                <div class="input-group">
+                    <label>Author Name</label>
+                    <input type="text" placeholder="Enter Author Name" ng-model="book.author">
+                </div>
+
+                <div class="input-group">
+                    <label>Category</label>
+                    <input type="text" placeholder="Enter Category" ng-model="book.category">
+                </div>
+
+                <div class="input-group">
+                    <label>Quantity</label>
+                    <input type="number" placeholder="Enter Quantity" ng-model="book.quantity">
+                </div>
+
+                <div class="input-group">
+                    <label>Publish Year</label>
+                    <input type="number" placeholder="Enter Publish Year" ng-model="book.year">
+                </div>
+
+                <div class="input-group">
+                    <label>Shelf No.</label>
+                    <input type="text" placeholder="Enter Shelf Number" ng-model="book.shelf">
+                </div>
+
+                <button ng-if="editIndex==-1" ng-click="addBook()">
+                    Add Book
+                </button>
+
+                <button ng-if="editIndex!=-1" ng-click="updateBook()">
+                    Update Book
+                </button>
+            </div>
+            <div class="search-box">
+                <input type="text" placeholder="Search by Book Name..." ng-model="searchBook">
+            </div>
+            <h2>Book List</h2>
+            <div class="table-container">
+                <table border="1" width="100%" cellspacing="0" cellpadding="10">
+
+                    <tr>
+                        <th>Book ID</th>
+                        <th>Book Name</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Year</th>
+                        <th>Shelf</th>
+                        <th>Action</th>
+                    </tr>
+
+                    <tr ng-repeat="b in books | filter:searchBook">
+                        <td>{{b.id}}</td>
+                        <td>{{b.name}}</td>
+                        <td>{{b.author}}</td>
+                        <td>{{b.category}}</td>
+                        <td>{{b.quantity}}</td>
+                        <td>{{b.year}}</td>
+                        <td>{{b.shelf}}</td>
+                        <td>
+
+
+                            <div class="action-btns">
+                                <button class="edit-btn" ng-click="editBook($index)">Edit</button>
+                                <button class="delete-btn" ng-click="deleteBook($index)">Delete</button>
+                            </div>
+
+
+
+                        </td>
+                    </tr>
+
+                </table>
+            </div>
+        </div>
+        <div ng-show="page=='students'">
+
+            <h1>Students</h1>
+
+            <div class="book-form">
+
+                <div class="input-group">
+                    <label>Student ID</label>
+                    <input type="text" placeholder="Enter Student ID" ng-model="student.id">
+                </div>
+
+                <div class="input-group">
+                    <label>Student Name</label>
+                    <input type="text" placeholder="Enter Student Name" ng-model="student.name">
+                </div>
+
+                <div class="input-group">
+                    <label>Course</label>
+                    <input type="text" placeholder="Enter Course" ng-model="student.course">
+                </div>
+
+                <div class="input-group">
+                    <label>Year</label>
+                    <input type="number" placeholder="Enter Year" ng-model="student.year">
+                </div>
+
+                <div class="input-group">
+                    <label>Mobile</label>
+                    <input type="text" placeholder="Enter Mobile Number" ng-model="student.mobile">
+                </div>
+
+                <button>Add Student</button>
+
+            </div>
+
+        </div>
+
+</body>
+
+</html>
