@@ -28,23 +28,23 @@
 
                 <div class="card">
                     <h3>Total Books</h3>
-                    <p>120</p>
+                    <p>{{books.length}}</p>
                 </div>
 
 
                 <div class="card">
                     <h3>✅ Available Books</h3>
-                    <p>85</p>
+                    <p>{{books.length - getIssuedCount()}}</p>
                 </div>
 
                 <div class="card">
                     <h3>👨‍🎓 Students</h3>
-                    <p>45</p>
+                    <p>{{students.length}}</p>
                 </div>
 
                 <div class="card">
                     <h3>🔄 Issued Books</h3>
-                    <p>35</p>
+                    <p>{{getIssuedCount()}}</p>
                 </div>
                 <div class="table-container">
 
@@ -204,11 +204,202 @@
                     <input type="text" placeholder="Enter Mobile Number" ng-model="student.mobile">
                 </div>
 
-                <button>Add Student</button>
+                <button ng-if="studentEditIndex==-1" ng-click="addStudent()">
+                    Add Student
+                </button>
+
+                <button ng-if="studentEditIndex!=-1" ng-click="updateStudent()">
+                    Update Student
+                </button>
+                <div class="search-box">
+                    <input type="text" placeholder="Search Student..." ng-model="searchStudent">
+                </div>
+                <h2>Student List</h2>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Year</th>
+                        <th>Mobile</th>
+                        <th>Action</th>
+                    </tr>
+
+                    <tr ng-repeat="s in students | filter:searchStudent">
+                        <td>
+                            <div class="action-btns">
+                                <button class="edit-btn" ng-click="editStudent($index)">Edit</button>
+                                <button class="delete-btn" ng-click="deleteStudent($index)">Delete</button>
+                            </div>
+                        </td>
+
+                        <td>{{s.id}}</td>
+                        <td>{{s.name}}</td>
+                        <td>{{s.course}}</td>
+                        <td>{{s.year}}</td>
+                        <td>{{s.mobile}}</td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+
+        </div>
+        <div ng-show="page=='issue'">
+
+            <h1>Issue Book</h1>
+
+            <div class="book-form">
+
+                <div class="input-group">
+                    <label>Select Book</label>
+
+                    <select ng-model="issue.book" ng-options="b.name for b in books">
+
+                        <option value="">Select Book</option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Select Student</label>
+
+                    <select ng-model="issue.student" ng-options="s.name for s in students">
+
+                        <option value="">Select Student</option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Issue Date</label>
+
+                    <input type="date" ng-model="issue.issueDate">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Return Date</label>
+
+                    <input type="date" ng-model="issue.returnDate">
+
+                </div>
+
+                <button ng-click="issueBook()">
+                    Issue Book
+                </button>
+            </div>
+            <h2>Issued Books</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <tr>
+                        <th>Book</th>
+                        <th>Student</th>
+                        <th>Issue Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                    </tr>
+
+                    <tr ng-repeat="i in issuedBooks">
+
+                        <td>{{i.book.name}}</td>
+                        <td>{{i.student.name}}</td>
+                        <td>{{i.issueDate}}</td>
+                        <td>{{i.returnDate}}</td>
+                        <td>{{i.status}}</td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+
+        </div>
+        <div ng-show="page=='return'">
+
+            <h1>Return Book</h1>
+
+            <div class="table-container">
+
+                <table>
+
+                    <tr>
+                        <th>Book</th>
+                        <th>Student</th>
+                        <th>Issue Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                    <tr ng-repeat="i in issuedBooks">
+
+                        <td>{{i.book.name}}</td>
+                        <td>{{i.student.name}}</td>
+                        <td>{{i.issueDate}}</td>
+                        <td>{{i.returnDate}}</td>
+                        <td>{{i.status}}</td>
+
+                        <td>
+
+                            <button class="edit-btn" ng-if="i.status=='Issued'" ng-click="returnBook($index)">
+                                Return
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </table>
 
             </div>
 
         </div>
+        <div ng-show="page=='reports'">
+
+    <h1>Library Reports</h1>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Total Books</h3>
+            <p>{{books.length}}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <p>{{students.length}}</p>
+        </div>
+
+        <div class="card">
+            <h3>Issued Books</h3>
+            <p>{{getIssuedCount()}}</p>
+        </div>
+
+        <div class="card">
+            <h3>Returned Books</h3>
+            <p>{{getReturnedCount()}}</p>
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 
